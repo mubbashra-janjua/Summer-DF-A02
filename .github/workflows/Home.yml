@@ -1,0 +1,39 @@
+name: Home Page
+
+on:
+  push:
+    paths:
+      - 'Home.html'
+      - 'style.css'
+      - '.github/workflows/Home.yml'
+
+  pull_request:
+    paths:
+      - 'Home.html'
+      - 'style.css'
+      - '.github/workflows/Home.yml'
+
+jobs:
+  home-page:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Home.html
+        run: |
+          test -f Home.html
+          echo "Home.html exists"
+
+      - name: Check style.css
+        run: |
+          test -f style.css
+          echo "style.css exists"
+
+      - name: Check CSS link
+        run: |
+          grep -q 'href="style.css"' Home.html
+          echo "style.css is correctly linked"
+
+
